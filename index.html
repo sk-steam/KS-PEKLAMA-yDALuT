@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KS Steam – Kykishield Launcher</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0e1013;
+            color: #d6d8db;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #1b1f25, #101218);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #00adee;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #d6d8db;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #00adee;
+        }
+        .lang-switch {
+            background: none;
+            border: 1px solid #00adee;
+            color: #00adee;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .lang-switch:hover {
+            background: #00adee;
+            color: #0e1013;
+        }
+        section {
+            padding: 80px 10%;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero {
+            background: url('/images/kssteam_bg.jpg') center/cover no-repeat;
+            text-align: center;
+            color: #fff;
+            padding: 120px 10%;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            opacity: 0.85;
+        }
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            font-size: 1.1em;
+            color: #fff;
+            background: #00adee;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .button:hover {
+            background: #0091ca;
+            transform: translateY(-3px);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .feature {
+            background: #15181e;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .feature-card {
+            background: #1b1f25;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-card h4 {
+            color: #00adee;
+            margin: 0 0 10px 0;
+        }
+        .section-divider {
+            border-top: 1px solid #2a2e35;
+            margin: 40px 0;
+        }
+        footer {
+            background: #101218;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9em;
+        }
+        img.preview {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">KS Steam</div>
+        <nav>
+            <a href="#about" data-en="About" data-ua="Про проєкт">About</a>
+            <a href="#kykishield" data-en="Kykishield Launcher" data-ua="Лаунчер Kykishield">Kykishield Launcher</a>
+            <a href="https://sk-steam.github.io/KS-steam/" target="_blank" data-en="Official Site" data-ua="Офіційний сайт">Official Site</a>
+        </nav>
+        <button class="lang-switch" onclick="toggleLang()">UA</button>
+    </header>
+
+    <section class="hero visible">
+        <h1 data-en="KS Steam – Game Platform and Launcher" data-ua="KS Steam – Ігрова платформа та лаунчер">KS Steam – Game Platform and Launcher</h1>
+        <p data-en="A growing indie platform for games, mods, and tools." data-ua="Інді-платформа, що розвивається, для ігор, модів та інструментів.">A growing indie platform for games, mods, and tools.</p>
+        <a href="https://sk-steam.github.io/KS-steam/" target="_blank" class="button" data-en="Visit Official Website" data-ua="Відвідати офіційний сайт">Visit Official Website</a>
+    </section>
+
+    <section id="about">
+        <h2 data-en="About KS Steam" data-ua="Про KS Steam">About KS Steam</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4 data-en="Interface" data-ua="Інтерфейс">Interface</h4>
+                <ul>
+                    <li data-en="Steam-like navigation panel" data-ua="Панель навігації в стилі Steam">Steam-like navigation panel</li>
+                    <li data-en="Multiple language support" data-ua="Підтримка декількох мов">Multiple language support</li>
+                    <li data-en="Customizable dark theme" data-ua="Налаштовувана темна тема">Customizable dark theme</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4 data-en="Store & Library" data-ua="Магазин та бібліотека">Store & Library</h4>
+                <ul>
+                    <li data-en="Game catalog with detailed cards" data-ua="Каталог ігор з детальними картками">Game catalog with detailed cards</li>
+                    <li data-en="Genre and popularity filters" data-ua="Фільтри за жанром та популярністю">Genre and popularity filters</li>
+                    <li data-en="Game pages with trailers" data-ua="Сторінки ігор з трейлерами">Game pages with trailers</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4 data-en="Technical Features" data-ua="Технічні можливості">Technical Features</h4>
+                <ul>
+                    <li data-en="PWA support" data-ua="Підтримка PWA">PWA support</li>
+                    <li data-en="Game data caching" data-ua="Кешування даних ігор">Game data caching</li>
+                    <li data-en="Mobile-friendly design" data-ua="Адаптивний дизайн">Mobile-friendly design</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="kykishield">
+        <h2 data-en="Kykishield Launcher – Minecraft Edition" data-ua="Kykishield Launcher – версія для Minecraft">Kykishield Launcher – Minecraft Edition</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4 data-en="Version Support" data-ua="Підтримка версій">Version Support</h4>
+                <ul>
+                    <li data-en="Fabric 1.21.7 support" data-ua="Підтримка Fabric 1.21.7">Fabric 1.21.7 support</li>
+                    <li data-en="Automatic modpack updates" data-ua="Автоматичні оновлення модпаків">Automatic modpack updates</li>
+                    <li data-en="File caching system" data-ua="Система кешування файлів">File caching system</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4 data-en="Mod Integration" data-ua="Інтеграція модів">Mod Integration</h4>
+                <ul>
+                    <li data-en="CurseForge & Modrinth support" data-ua="Підтримка CurseForge та Modrinth">CurseForge & Modrinth support</li>
+                    <li data-en="Custom texture support" data-ua="Підтримка користувацьких текстур">Custom texture support</li>
+                    <li data-en="Mod configuration backup" data-ua="Резервне копіювання налаштувань модів">Mod configuration backup</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4 data-en="Additional Features" data-ua="Додаткові функції">Additional Features</h4>
+                <ul>
+                    <li data-en="Multiple language interface" data-ua="Багатомовний інтерфейс">Multiple language interface</li>
+                    <li data-en="Built-in news feed" data-ua="Вбудована стрічка новин">Built-in news feed</li>
+                    <li data-en="Technical support access" data-ua="Доступ до техпідтримки">Technical support access</li>
+                </ul>
+            </div>
+        </div>
+        <img src="/images/minecraft_launcher_preview.png" alt="Kykishield Launcher Preview" class="preview">
+        <a href="https://sk-steam.github.io/KS-steam/" target="_blank" class="button" data-en="Learn More" data-ua="Дізнатися більше">Learn More</a>
+    </section>
+
+    <footer>
+        <p>© 2025 KS Steam. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        let currentLang = 'en';
+        function toggleLang() {
+            currentLang = currentLang === 'en' ? 'ua' : 'en';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            document.querySelector('.lang-switch').textContent = currentLang === 'en' ? 'UA' : 'EN';
+        }
+    </script>
+</body>
+</html>
