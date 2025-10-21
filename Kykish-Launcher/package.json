@@ -1,0 +1,16 @@
+{
+  "name": "kykish-launcher",
+  "version": "1.0.0",
+  "description": "Minecraft launcher with Fabric support",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "author": "KS Team",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
